@@ -13,6 +13,9 @@ permissions:
 jobs:
   assign:
     name: Assign to opener
+    # Bot-opened PRs (Dependabot, Renovate) don't need an assignee, and
+    # Dependabot-triggered runs can't read GH_PAT.
+    if: github.event.sender.type != 'Bot'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v9
